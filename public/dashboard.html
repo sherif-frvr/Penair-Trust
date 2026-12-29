@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PENAIR TRUST BANK-Private - Dashboard</title>
+    <title>Calay Banking-Private - Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@
                         <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center">
                             <span class="text-blue-600 font-bold text-lg">N</span>
                         </div>
-                        <h1 class="text-xl lg:text-2xl font-bold">PENAIR TRUST BANK</h1>
+                        <h1 class="text-xl lg:text-2xl font-bold">Calay Banking</h1>
                     </div>
                     <button id="closeSidebar" class="lg:hidden text-white p-2">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -130,7 +130,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                                     </svg>
                                 </div>
-                                <span class="font-medium text-gray-700 hidden sm:inline text-sm lg:text-base"Alexander></span>
+                                <span class="font-medium text-gray-700 hidden sm:inline text-sm lg:text-base">Jennifer</span>
                                 <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
@@ -203,11 +203,7 @@
                                 </div>
                                 <div class="flex items-center space-x-2 lg:space-x-6">
                                     <div class="flex items-center space-x-1 lg:space-x-2">
-                                        <div class="w-2 lg:w-3 h-2 lg:h-3 bg-blue-500 rounded-xl"></div>
-                                        <span class="text-xs lg:text-sm text-gray-600 hidden sm:inline">Money Out</span>
-                                    </div>
-                                    <div class="flex items-center space-x-1 lg:space-x-2">
-                                        <div class="w-2 lg:w-3 h-2 lg:h-3 bg-blue-300 rounded-lg"></div>
+                                        <div class="w-2 lg:w-3 h-2 lg:h-3 rounded-full" style="background:#3B6CF6"></div>
                                         <span class="text-xs lg:text-sm text-gray-600 hidden sm:inline">Money In</span>
                                     </div>
                                 </div>
@@ -235,7 +231,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="overflow-x-auto">
+                            <div class="overflow-x-auto" id="transactionsTableWrap">
                                 <table class="w-full" id="transactionsTable">
                                     <thead>
                                         <tr class="border-b border-gray-200">
@@ -272,9 +268,18 @@
                                     </tbody>
                                 </table>
                             </div>
+                            <div id="transactionsEmptyState" class="py-12 px-4 text-center">
+                                <div class="w-14 h-14 mx-auto mb-4 rounded-full flex items-center justify-center" style="background:#EEF3FF;">
+                                    <svg class="w-7 h-7" style="color:#3B6CF6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <p class="text-base lg:text-lg font-semibold text-gray-800 mb-1">No transactions yet</p>
+                                <p class="text-sm text-gray-500">You'll see your recent transactions here</p>
+                            </div>
                         </div>
                     </div>
-                    
+
                     <div class="space-y-4 lg:space-y-6">
                         <!-- Spending Breakdown Doughnut Chart -->
                         <div class="insights bg-white rounded-2xl shadow-lg border border-gray-200 p-4 lg:p-6">
@@ -285,26 +290,26 @@
                             <div id="doughnutChartWrap" class="relative h-52 lg:h-56 w-full flex items-center justify-center">
                                 <canvas id="flowDonutChart"></canvas>
                                 <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                                    <span class="text-xs text-gray-500">Allocation</span>
+                                    <span class="text-xs text-gray-500">Savings</span>
                                     <span class="text-xl font-bold text-gray-800">100%</span>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2 mt-5 text-sm">
                                 <div class="flex items-center justify-between px-2 py-1">
                                     <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#3B6CF6"></span>Transfers</span>
-                                    <span class="font-semibold text-gray-800" id="donutVal0">46%</span>
+                                    <span class="font-semibold text-gray-800" id="donutVal0">0%</span>
                                 </div>
                                 <div class="flex items-center justify-between px-2 py-1">
                                     <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#14B8A6"></span>Bills</span>
-                                    <span class="font-semibold text-gray-800" id="donutVal1">26%</span>
+                                    <span class="font-semibold text-gray-800" id="donutVal1">0%</span>
                                 </div>
                                 <div class="flex items-center justify-between px-2 py-1">
                                     <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#8B7CF6"></span>Shopping</span>
-                                    <span class="font-semibold text-gray-800" id="donutVal2">18%</span>
+                                    <span class="font-semibold text-gray-800" id="donutVal2">0%</span>
                                 </div>
                                 <div class="flex items-center justify-between px-2 py-1">
                                     <span class="flex items-center gap-2 text-gray-600"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:#F5A623"></span>Savings</span>
-                                    <span class="font-semibold text-gray-800" id="donutVal3">10%</span>
+                                    <span class="font-semibold text-gray-800" id="donutVal3">100%</span>
                                 </div>
                             </div>
                         </div>
@@ -349,7 +354,7 @@
                                     </div>
                                 </div>
                                 <div class="flex-1 text-center sm:text-left">
-                                    <h1 class="text-2xl lg:text-4xl font-bold text-white mb-2">Alexander Winston</h1>
+                                    <h1 class="text-2xl lg:text-4xl font-bold text-white mb-2">Jennifer Kayla Newmann</h1>
                                     <p class="text-blue-100 text-sm lg:text-lg mb-3">Premium Banking Customer</p>
                                     <div class="flex flex-wrap justify-center sm:justify-start gap-2 lg:gap-3">
                                         <span class="px-3 py-1 bg-white/20 text-white rounded-full text-xs lg:text-sm font-medium backdrop-blur-sm">
@@ -388,7 +393,7 @@
                                         </div>
                                         <span class="text-sm font-semibold text-gray-600">Full Name</span>
                                     </div>
-                                    <span class="text-sm lg:text-base text-gray-800 font-bold">Alexander Winston</span>
+                                    <span class="text-sm lg:text-base text-gray-800 font-bold">Jennifer Kayla Newmann</span>
                                 </div>
                                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors duration-200">
                                     <div class="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -410,7 +415,7 @@
                                         </div>
                                         <span class="text-sm font-semibold text-gray-600">Email</span>
                                     </div>
-                                    <span class="text-sm lg:text-base text-gray-800 font-bold break-all">alexandwin87@gmail.com</span>
+                                    <span class="text-sm lg:text-base text-gray-800 font-bold break-all">jennifer.newmann87@gmail.com</span>
                                 </div>
                                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors duration-200">
                                     <div class="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -462,7 +467,7 @@
                                         </div>
                                         <span class="text-sm font-semibold text-gray-600">Bank Name</span>
                                     </div>
-                                    <span class="text-sm lg:text-base text-gray-800 font-bold">WELLS FARGO NA</span>
+                                    <span class="text-sm lg:text-base text-gray-800 font-bold">Northwest Fidelity Bank</span>
                                 </div>
                                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors duration-200">
                                     <div class="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -495,7 +500,7 @@
                                         </div>
                                         <span class="text-sm font-semibold text-gray-600">Routing Number</span>
                                     </div>
-                                    <span class="text-sm lg:text-base text-gray-800 font-bold font-mono">393082781</span>
+                                    <span class="text-sm lg:text-base text-gray-800 font-bold font-mono">123456789</span>
                                 </div>
                                 <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center bg-gray-50 rounded-xl p-4 hover:bg-gray-100 transition-colors duration-200">
                                     <div class="flex items-center space-x-3 mb-2 sm:mb-0">
@@ -531,7 +536,7 @@
                                         </div>
                                         <span class="text-sm font-semibold text-gray-600">Balance</span>
                                     </div>
-                                    <span class="text-sm lg:text-lg text-green-600 font-black">$2,487.56</span>
+                                    <span class="text-sm lg:text-lg text-green-600 font-black">$32,487.56</span>
                                 </div>
                             </div>
                         </div>
@@ -700,11 +705,11 @@
                                     <div class="flex justify-between items-end">
                                         <div>
                                             <p class="text-gray-300 text-xs font-medium">CARDHOLDER NAME</p>
-                                            <p class="text-white text-sm lg:text-base font-semibold">ALEXANDER WINSTON</p>
+                                            <p class="text-white text-sm lg:text-base font-semibold">JENNIFER K. NEWMANN</p>
                                         </div>
                                         <div>
                                             <p class="text-gray-300 text-xs font-medium">EXPIRES</p>
-                                            <p class="text-white text-sm lg:text-base font-semibold">12/29</p>
+                                            <p class="text-white text-sm lg:text-base font-semibold">12/27</p>
                                         </div>
                                     </div>
                                 </div>
@@ -751,7 +756,7 @@
                                     <!-- Card Number -->
                                     <div class="mb-6">
                                         <p class="text-white text-xl lg:text-2xl font-mono tracking-wider">
-                                            **** **** **** 2801
+                                            **** **** **** 1234
                                         </p>
                                     </div>
                                     
@@ -759,11 +764,11 @@
                                     <div class="flex justify-between items-end">
                                         <div>
                                             <p class="text-blue-100 text-xs font-medium">CARDHOLDER NAME</p>
-                                            <p class="text-white text-sm lg:text-base font-semibold">ALEXANDER WINSTON</p>
+                                            <p class="text-white text-sm lg:text-base font-semibold">JENNIFER K. NEWMANN</p>
                                         </div>
                                         <div>
                                             <p class="text-blue-100 text-xs font-medium">EXPIRES</p>
-                                            <p class="text-white text-sm lg:text-base font-semibold">08/29</p>
+                                            <p class="text-white text-sm lg:text-base font-semibold">08/26</p>
                                         </div>
                                     </div>
                                 </div>
@@ -1055,7 +1060,7 @@
                 <div class="max-w-6xl mx-auto">
                     <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-4 md:p-6 mb-6">
                         <h1 class="text-2xl md:text-3xl font-bold text-gray-800">My Accounts</h1>
-                        <p class="text-gray-600 mt-1">Overview of all your PENAIR TRUST BANK accounts</p>
+                        <p class="text-gray-600 mt-1">Overview of all your Calay Banking accounts</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                         <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
@@ -1159,7 +1164,11 @@
                             </label>
                         </div>
                     </div>
-                    
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                        <h2 class="text-xl font-bold text-gray-800 mb-2">Demo Data Controls</h2>
+                        <p class="text-sm text-gray-600 mb-4">Restore the original balance and transaction history for presentations.</p>
+                        <button id="resetDemoBtn" type="button" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-semibold">Reset Demo Balance &amp; History</button>
+                    </div>
                 </div>
             </main>
         </div>
@@ -1168,7 +1177,7 @@
     <!-- Footer -->
     <footer class="bg-blue-900 text-white p-4 border-t border-gray-800 mt-auto">
         <div class="container mx-auto text-center">
-            <p class="text-sm">©2004 PENAIR TRUST BANK All Rights Reserved.</p>
+            <p class="text-sm">©2004 Calay Banking-Private All Rights Reserved.</p>
         </div>
     </footer>
 
