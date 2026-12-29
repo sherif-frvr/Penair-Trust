@@ -1,15 +1,7 @@
 
-// Initialize balance and transactions from localStorage or defaults
+// Initialize balance and empty transaction history (demo starts with no transactions)
 let currentBalance = localStorage.getItem('currentBalance') ? parseFloat(localStorage.getItem('currentBalance')) : 2983927.84;
-let transactions = localStorage.getItem('transactions') ? JSON.parse(localStorage.getItem('transactions')) : [
-    { id: '242566', name: 'Jenny Wilson', status: 'Success', amount: 45.00, date: '2015-12-20' },
-    { id: '242567', name: 'Devon Lane', status: 'Success', amount: -120.50, date: '2015-12-19' },
-    { id: '242568', name: 'Jane Cooper', status: 'Success', amount: 89.25, date: '2015-07-18' },
-    { id: '242569', name: 'Dianne Russell', status: 'Success', amount: -75.00, date: '2015-05-17' },
-    { id: '242570', name: 'Kristin Watson', status: 'Success', amount: 234.80, date: '2015-03-16' },
-    { id: '242571', name: 'Cody Fisher', status: 'Success', amount: -156.90, date: '2015-03-15' },
-    { id: '242572', name: 'Initial Deposit', status: 'Success', amount: 2983927.84, date: '2015-01-01' }
-];
+let transactions = [];
 
 // Transaction Management
 let currentSort = { field: 'date', direction: 'desc' };
@@ -632,32 +624,33 @@ function initializeCharts() {
     const ctx = document.getElementById('moneyFlowChart');
     if (!ctx) return;
 
+    const chartContext = ctx.getContext('2d');
+    const moneyInGradient = chartContext.createLinearGradient(0, 0, 0, 280);
+    moneyInGradient.addColorStop(0, 'rgba(59, 108, 246, 0.28)');
+    moneyInGradient.addColorStop(1, 'rgba(59, 108, 246, 0.02)');
+
     const chartData = {
         labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
         datasets: [
             {
-                label: 'Money Out',
-                data: [4200, 3800, 5200, 4800, 6200, 5800, 6800, 7200, 6400, 7800, 8200, 7600],
-                backgroundColor: '#F97066',
-                borderColor: '#F97066',
-                borderWidth: 0,
-                borderRadius: 6,
-                borderSkipped: false
-            },
-            {
                 label: 'Money In',
                 data: [3800, 4200, 4600, 5200, 4800, 5400, 5800, 6200, 6800, 6400, 7200, 7800],
-                backgroundColor: '#5B8DEF',
-                borderColor: '#5B8DEF',
-                borderWidth: 0,
-                borderRadius: 6,
-                borderSkipped: false
+                backgroundColor: moneyInGradient,
+                borderColor: '#3B6CF6',
+                borderWidth: 2.5,
+                fill: true,
+                tension: 0.4,
+                pointRadius: 0,
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#3B6CF6',
+                pointBorderColor: '#FFFFFF',
+                pointBorderWidth: 2
             }
         ]
     };
 
     moneyFlowChart = new Chart(ctx, {
-        type: 'bar',
+        type: 'line',
         data: chartData,
         options: {
             responsive: true,
@@ -666,6 +659,16 @@ function initializeCharts() {
             plugins: {
                 legend: {
                     display: false
+                },
+                tooltip: {
+                    backgroundColor: '#1E293B',
+                    padding: 10,
+                    cornerRadius: 8,
+                    callbacks: {
+                        label: function (context) {
+                            return 'Money In: $' + context.parsed.y.toLocaleString();
+                        }
+                    }
                 }
             },
             scales: {
@@ -708,10 +711,10 @@ function initializeCharts() {
             data: {
                 labels: ['Transfers', 'Bills', 'Shopping', 'Savings'],
                 datasets: [{
-                    data: [46, 26, 18, 10],
+                    data: [0, 0, 0, 100],
                     backgroundColor: ['#3B6CF6', '#14B8A6', '#8B7CF6', '#F5A623'],
                     borderWidth: 0,
-                    hoverOffset: 4
+                    hoverOffset: 0
                 }]
             },
             options: {
@@ -720,7 +723,14 @@ function initializeCharts() {
                 cutout: '72%',
                 animation: { duration: 750, easing: 'easeOutQuart' },
                 plugins: {
-                    legend: { display: false }
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ': ' + context.parsed + '%';
+                            }
+                        }
+                    }
                 }
             }
         });
@@ -729,20 +739,17 @@ function initializeCharts() {
 
 function updateCharts() {
     if (moneyFlowChart) {
-        const newData = moneyFlowChart.data.datasets.map(dataset => ({
+        // Only Money In is shown — gently refresh its curve on Refresh click
+        moneyFlowChart.data.datasets = moneyFlowChart.data.datasets.map(dataset => ({
             ...dataset,
             data: dataset.data.map(() => Math.floor(Math.random() * 3000) + 4000)
         }));
-
-        moneyFlowChart.data.datasets = newData;
         moneyFlowChart.update();
     }
 
     if (flowDonutChart) {
-        const raw = [0, 1, 2, 3].map(() => Math.random() * 40 + 10);
-        const sum = raw.reduce((a, b) => a + b, 0);
-        const shares = raw.map(v => Math.round((v / sum) * 100));
-        shares[0] += 100 - shares.reduce((a, b) => a + b, 0);
+        // No transaction history means 100% stays in Savings
+        const shares = [0, 0, 0, 100];
         flowDonutChart.data.datasets[0].data = shares;
         flowDonutChart.update();
         shares.forEach((v, i) => {
@@ -756,6 +763,19 @@ function updateCharts() {
 function loadTransactions() {
     const transactionsBody = document.getElementById('transactionsBody');
     if (!transactionsBody) return;
+
+    const tableWrap = document.getElementById('transactionsTableWrap');
+    const emptyState = document.getElementById('transactionsEmptyState');
+
+    if (transactions.length === 0) {
+        transactionsBody.innerHTML = '';
+        if (tableWrap) tableWrap.classList.add('hidden');
+        if (emptyState) emptyState.classList.remove('hidden');
+        return;
+    }
+
+    if (tableWrap) tableWrap.classList.remove('hidden');
+    if (emptyState) emptyState.classList.add('hidden');
 
     transactionsBody.innerHTML = transactions
         .map((transaction, index) => {
@@ -884,8 +904,11 @@ function filterTransactions(searchTerm) {
     const rows = document.querySelectorAll('#transactionsBody tr');
 
     rows.forEach(row => {
-        const name = row.querySelector('td:first-child').textContent.toLowerCase();
-        const id = row.querySelector('td:nth-child(2)').textContent.toLowerCase();
+        const nameCell = row.querySelector('td:first-child');
+        const idCell = row.querySelector('td:nth-child(2)');
+        if (!nameCell || !idCell) return;
+        const name = nameCell.textContent.toLowerCase();
+        const id = idCell.textContent.toLowerCase();
 
         if (name.includes(searchTerm.toLowerCase()) || id.includes(searchTerm.toLowerCase())) {
             row.style.display = '';
