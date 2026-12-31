@@ -1039,3 +1039,8 @@ body:has(.dashboard) {
                       url('../images/backgrounds/about.jpg') !important;
   }
 }
+
+/* Tablet: tighten nav spacing so the menu doesn't push past the page edge */
+@media (min-width: 768px) and (max-width: 859px) {
+  nav.bg-blue-900 div.md\:flex a { margin-left: 0.5rem !important; }
+}
